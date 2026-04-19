@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Chiffon saree product artwork</title>
+  <desc id="desc">Folded pink and coral saree fabric with embroidered trim.</desc>
+  <rect width="720" height="900" fill="#f8dde3"/>
+  <circle cx="608" cy="132" r="148" fill="#7ff3e3"/>
+  <circle cx="96" cy="774" r="184" fill="#f6f381"/>
+  <path fill="#e43f5a" d="M126 262c154-85 305-85 458 0v396c-153 86-304 86-458 0z"/>
+  <path fill="#ff8aa0" d="M175 302c121-56 242-56 361 0v312c-119 57-240 57-361 0z"/>
+  <path fill="#fff5f7" d="M220 345c91-35 181-35 270 0v227c-89 36-179 36-270 0z"/>
+  <path fill="none" stroke="#111318" stroke-width="8" d="M126 262c154-85 305-85 458 0v396c-153 86-304 86-458 0z"/>
+  <path fill="none" stroke="#f6f381" stroke-width="18" d="M172 658c122 57 244 57 366 0"/>
+  <path fill="none" stroke="#111318" stroke-width="6" stroke-dasharray="10 16" d="M210 390c96-32 193-32 290 0M210 450c96-32 193-32 290 0M210 510c96-32 193-32 290 0"/>
+</svg>

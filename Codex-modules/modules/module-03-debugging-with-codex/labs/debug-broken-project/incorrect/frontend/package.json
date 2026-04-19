@@ -1,11 +1,11 @@
-﻿{
+{
   "name": "auth-ui-incorrect",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "vite",
-    "dev": "vite",
+    "start": "vite --host 127.0.0.1 --port 5174",
+    "dev": "vite --host 127.0.0.1 --port 5174",
     "build": "vite build",
     "preview": "vite preview"
   },

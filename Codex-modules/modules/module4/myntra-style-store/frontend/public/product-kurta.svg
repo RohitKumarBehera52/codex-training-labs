@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Raw silk kurta product artwork</title>
+  <desc id="desc">Traditional kurta on a hanger with embroidered front placket.</desc>
+  <rect width="720" height="900" fill="#f6f381"/>
+  <path fill="#111318" d="M350 92h20v98h-20z"/>
+  <path fill="none" stroke="#111318" stroke-width="16" d="M214 236c58-57 233-57 292 0"/>
+  <path fill="#d8fff2" d="M194 220h332l86 140-86 70v318c-112 46-222 46-332 0V430l-86-70z"/>
+  <path fill="#7ff3e3" d="M263 244h194l32 96-66 72H297l-66-72z"/>
+  <path fill="#ffffff" d="M330 244h60v392h-60z"/>
+  <path fill="none" stroke="#111318" stroke-width="8" d="M194 220h332l86 140-86 70v318c-112 46-222 46-332 0V430l-86-70z"/>
+  <path fill="none" stroke="#e43f5a" stroke-width="10" stroke-dasharray="1 22" stroke-linecap="round" d="M360 292v304"/>
+  <path fill="none" stroke="#111318" stroke-width="6" d="M236 522h248M236 586h248M236 650h248"/>
+</svg>

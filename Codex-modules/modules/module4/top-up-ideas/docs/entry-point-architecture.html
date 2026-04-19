@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 4 Codebase Understanding Notes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f8f7;
+        --surface: #ffffff;
+        --surface-soft: #eef7f3;
+        --ink: #17211d;
+        --muted: #5f6f68;
+        --line: #d9e4df;
+        --accent: #047857;
+        --accent-strong: #065f46;
+        --accent-soft: #dff4ec;
+        --code-bg: #111827;
+        --code-ink: #ecfdf5;
+        --warn-bg: #fff7ed;
+        --warn-line: #fed7aa;
+        --warn-ink: #7c2d12;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 56px;
+      }
+
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 32px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent-strong);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.6rem);
+      }
+
+      h2 {
+        margin: 0 0 18px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+      }
+
+      h3 {
+        margin: 28px 0 10px;
+        font-size: 1.1rem;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      .lede {
+        max-width: 850px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .meta {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: var(--surface-soft);
+      }
+
+      .meta strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .meta span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 24px;
+        margin-top: 24px;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      .toc h2 {
+        margin-bottom: 12px;
+        font-size: 1rem;
+      }
+
+      .toc a {
+        display: block;
+        padding: 7px 0;
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .toc a:last-child {
+        border-bottom: 0;
+      }
+
+      .toc a:hover {
+        color: var(--accent-strong);
+      }
+
+      section {
+        margin-bottom: 24px;
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        background: #fbfdfc;
+      }
+
+      .panel h3 {
+        margin-top: 0;
+      }
+
+      .callout {
+        margin: 16px 0;
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 14px 16px;
+        border-radius: 8px;
+      }
+
+      .warning {
+        border-color: var(--warn-line);
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+
+      th {
+        background: var(--surface-soft);
+        color: var(--accent-strong);
+        font-size: 0.9rem;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      code {
+        font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+        font-size: 0.92em;
+      }
+
+      :not(pre) > code {
+        padding: 0.12rem 0.34rem;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+      }
+
+      pre {
+        margin: 14px 0 22px;
+        padding: 16px;
+        overflow-x: auto;
+        color: var(--code-ink);
+        background: var(--code-bg);
+        border-radius: 8px;
+      }
+
+      pre code {
+        color: inherit;
+      }
+
+      .flow {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: flow;
+      }
+
+      .flow li {
+        counter-increment: flow;
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .flow li:last-child {
+        border-bottom: 0;
+      }
+
+      .flow li::before {
+        content: counter(flow);
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        color: #ffffff;
+        background: var(--accent);
+        font-weight: 800;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 4px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-soft);
+        color: var(--accent-strong);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .footer-note {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 24px;
+      }
+
+      @media (max-width: 900px) {
+        .layout,
+        .split,
+        .meta-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+        }
+
+        .hero,
+        section {
+          padding: 22px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          width: min(100% - 20px, 1180px);
+          padding-top: 16px;
+        }
+
+        th,
+        td {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Module 4 Documentation</p>
+        <h1>Codebase Understanding Notes</h1>
+        <p class="lede">
+          A browser-friendly guide to the Myntra-style store. It separates frontend and backend responsibilities, then connects them through the API contract, runtime flow, operations, and summarization habits.
+        </p>
+        <div class="meta-grid">
+          <div class="meta">
+            <strong>Frontend</strong>
+            <span>React + Vite app in <code>frontend/</code></span>
+          </div>
+          <div class="meta">
+            <strong>Backend</strong>
+            <span>Express catalog API in <code>backend/</code></span>
+          </div>
+          <div class="meta">
+            <strong>Contract</strong>
+            <span><code>GET /api/products</code> returns catalog data</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="toc" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <a href="#quick-map">Quick Map</a>
+          <a href="#frontend">Frontend</a>
+          <a href="#backend">Backend</a>
+          <a href="#api-contract">API Contract</a>
+          <a href="#flow">End-To-End Flow</a>
+          <a href="#layers">Layer Separation</a>
+          <a href="#operations">Operational Notes</a>
+          <a href="#summary">Summarization Habit</a>
+        </aside>
+
+        <div>
+          <section id="quick-map">
+            <h2>Quick Map</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Path</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend app</td>
+                  <td><code>frontend/</code></td>
+                  <td>React + Vite user interface.</td>
+                </tr>
+                <tr>
+                  <td>Frontend HTML entry</td>
+                  <td><code>frontend/index.html</code></td>
+                  <td>Browser shell and React mount point.</td>
+                </tr>
+                <tr>
+                  <td>Frontend React entry</td>
+                  <td><code>frontend/src/main.jsx</code></td>
+                  <td>Boots React and renders <code>App.jsx</code>.</td>
+                </tr>
+                <tr>
+                  <td>Frontend main component</td>
+                  <td><code>frontend/src/App.jsx</code></td>
+                  <td>Fetches catalog data and renders the UI.</td>
+                </tr>
+                <tr>
+                  <td>Backend app</td>
+                  <td><code>backend/</code></td>
+                  <td>Express catalog API.</td>
+                </tr>
+                <tr>
+                  <td>Backend entry</td>
+                  <td><code>backend/index.js</code></td>
+                  <td>Starts the server and registers <code>/api/products</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="frontend">
+            <h2>Frontend</h2>
+            <div class="callout">
+              The frontend is a React application served by Vite. It renders the storefront, tracks loading readiness, fetches catalog data, derives categories, and renders product cards.
+            </div>
+
+            <div class="split">
+              <div class="panel">
+                <h3>Entry Files</h3>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td><code>frontend/index.html</code></td>
+                      <td>Defines <code>#root</code> and loads the module script.</td>
+                    </tr>
+                    <tr>
+                      <td><code>frontend/src/main.jsx</code></td>
+                      <td>Creates the React root and renders <code>App</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><code>frontend/src/App.jsx</code></td>
+                      <td>Owns layout, state, fetch logic, and rendering.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel">
+                <h3>Core State</h3>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td><code>products</code></td>
+                      <td>Returned catalog products.</td>
+                    </tr>
+                    <tr>
+                      <td><code>banner</code></td>
+                      <td>Promotional API text.</td>
+                    </tr>
+                    <tr>
+                      <td><code>status</code></td>
+                      <td><code>loading</code>, <code>ready</code>, or <code>error</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>How Vite Boots React</h3>
+            <pre><code>&lt;div id="root"&gt;&lt;/div&gt;
+&lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;</code></pre>
+
+            <pre><code>createRoot(document.getElementById("root")).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+);</code></pre>
+
+            <h3>Frontend Data Fetch</h3>
+            <pre><code>const res = await fetch("http://localhost:5174/api/products");
+
+setBanner(data.banner);
+setProducts(data.curated);
+setStatus("ready");</code></pre>
+
+            <h3>Frontend Rendering</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>UI area</th>
+                  <th>Data used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Hero highlight</td>
+                  <td><code>banner</code></td>
+                </tr>
+                <tr>
+                  <td>Status card</td>
+                  <td><code>status</code> and <code>products.length</code></td>
+                </tr>
+                <tr>
+                  <td>Category grid</td>
+                  <td>Categories derived from <code>products</code></td>
+                </tr>
+                <tr>
+                  <td>Product grid</td>
+                  <td><code>products.map(...)</code></td>
+                </tr>
+                <tr>
+                  <td>Product card</td>
+                  <td><code>name</code>, <code>badge</code>, <code>description</code>, <code>category</code>, <code>delivery</code>, <code>priceFormatted</code></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Frontend Dependencies</h3>
+            <div class="tag-row">
+              <span class="tag">react</span>
+              <span class="tag">react-dom</span>
+              <span class="tag">vite</span>
+              <span class="tag">@vitejs/plugin-react</span>
+              <span class="tag">eslint</span>
+            </div>
+          </section>
+
+          <section id="backend">
+            <h2>Backend</h2>
+            <div class="callout">
+              The backend is a small Express API. It stores catalog data in memory, enriches each product with formatted pricing, and serves the result through <code>/api/products</code>.
+            </div>
+
+            <h3>Startup</h3>
+            <pre><code>const app = express();
+const PORT = process.env.PORT || 5174;
+
+app.use(cors());
+app.use(express.json());
+
+app.listen(PORT, () =&gt; {
+  console.log(`Catalog API listening on http://localhost:${PORT}`);
+});</code></pre>
+
+            <h3>Product Fields</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>id</code></td>
+                  <td>Unique product identifier.</td>
+                </tr>
+                <tr>
+                  <td><code>name</code></td>
+                  <td>Product display name.</td>
+                </tr>
+                <tr>
+                  <td><code>price</code></td>
+                  <td>Numeric price.</td>
+                </tr>
+                <tr>
+                  <td><code>currency</code></td>
+                  <td>Currency code, currently <code>INR</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>badge</code></td>
+                  <td>Marketing label such as <code>New</code> or <code>Trending</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>category</code></td>
+                  <td>Product category.</td>
+                </tr>
+                <tr>
+                  <td><code>description</code></td>
+                  <td>Short product summary.</td>
+                </tr>
+                <tr>
+                  <td><code>delivery</code></td>
+                  <td>Delivery promise text.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Catalog Endpoint</h3>
+            <pre><code>app.get("/api/products", (req, res) =&gt; {
+  const curated = products.map((product) =&gt; ({
+    ...product,
+    priceFormatted: new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: product.currency,
+    }).format(product.price),
+  }));
+
+  res.json({ banner: "Festival Drop - Free COD - Express delivery", curated });
+});</code></pre>
+
+            <h3>Backend Dependencies</h3>
+            <div class="tag-row">
+              <span class="tag">express</span>
+              <span class="tag">cors</span>
+            </div>
+          </section>
+
+          <section id="api-contract">
+            <h2>API Contract</h2>
+            <div class="split">
+              <div class="panel">
+                <h3>Request</h3>
+                <pre><code>GET http://localhost:5174/api/products</code></pre>
+                <p>There is no request body for this endpoint.</p>
+              </div>
+              <div class="panel">
+                <h3>Response Fields</h3>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td><code>banner</code></td>
+                      <td>Promotional text for the hero area.</td>
+                    </tr>
+                    <tr>
+                      <td><code>curated</code></td>
+                      <td>Product list used for cards and categories.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Example Response Shape</h3>
+            <pre><code>{
+  "banner": "Festival Drop - Free COD - Express delivery",
+  "curated": [
+    {
+      "id": 1,
+      "name": "Anaya Chiffon Saree",
+      "price": 4599,
+      "currency": "INR",
+      "badge": "New",
+      "category": "Ethnic",
+      "description": "Lightweight chiffon saree paired with subtle embroidery.",
+      "delivery": "2-3 days",
+      "priceFormatted": "INR formatted price"
+    }
+  ]
+}</code></pre>
+
+            <h3>Contract Ownership</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Contract item</th>
+                  <th>Owner</th>
+                  <th>Used by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/api/products</code></td>
+                  <td>Backend</td>
+                  <td>Frontend fetch call</td>
+                </tr>
+                <tr>
+                  <td><code>banner</code></td>
+                  <td>Backend</td>
+                  <td>Hero highlights</td>
+                </tr>
+                <tr>
+                  <td><code>curated</code></td>
+                  <td>Backend</td>
+                  <td>Product grid and categories</td>
+                </tr>
+                <tr>
+                  <td><code>status</code></td>
+                  <td>Frontend</td>
+                  <td>Loading, ready, and error UI</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="flow">
+            <h2>Full End-To-End Flow</h2>
+            <ol class="flow">
+              <li>Backend starts with <code>npm start</code> in <code>backend/</code>.</li>
+              <li>Express listens on <code>http://localhost:5174</code>.</li>
+              <li>Frontend starts with <code>npm run dev</code> in <code>frontend/</code>.</li>
+              <li>Vite serves <code>frontend/index.html</code>.</li>
+              <li><code>main.jsx</code> mounts <code>App.jsx</code> into <code>#root</code>.</li>
+              <li><code>App.jsx</code> starts with <code>status = "loading"</code>.</li>
+              <li><code>App.jsx</code> fetches <code>http://localhost:5174/api/products</code>.</li>
+              <li>Express handles <code>GET /api/products</code>.</li>
+              <li>Backend adds <code>priceFormatted</code> to each product.</li>
+              <li>Backend returns <code>{ banner, curated }</code>.</li>
+              <li><code>App.jsx</code> stores banner and curated products.</li>
+              <li><code>App.jsx</code> sets <code>status = "ready"</code>.</li>
+              <li>The UI renders categories, product cards, and readiness text.</li>
+            </ol>
+          </section>
+
+          <section id="layers">
+            <h2>Layer Separation</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Owns</th>
+                  <th>Should not own</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frontend</td>
+                  <td>React rendering, browser state, visual layout, Vite tooling.</td>
+                  <td>Database clients, server middleware, API secrets.</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td>API routes, middleware, catalog data, response shaping, server startup.</td>
+                  <td>React components, browser rendering, Vite-only UI plugins.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Extension Guidelines</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Future need</th>
+                  <th>Layer</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Database-backed products</td>
+                  <td>Backend</td>
+                  <td>Add a database client and move catalog reads into a service module.</td>
+                </tr>
+                <tr>
+                  <td>Environment-based API URL</td>
+                  <td>Frontend</td>
+                  <td>Use a Vite environment variable instead of hard-coding the API URL.</td>
+                </tr>
+                <tr>
+                  <td>Client-side routing</td>
+                  <td>Frontend</td>
+                  <td>Add a routing library when the app grows beyond one page.</td>
+                </tr>
+                <tr>
+                  <td>Request validation</td>
+                  <td>Backend first</td>
+                  <td>Validate incoming payloads before adding POST or PUT routes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="operations">
+            <h2>Operational Notes</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Concern</th>
+                  <th>Current behavior</th>
+                  <th>Recommendation as the app grows</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Port</td>
+                  <td>Backend defaults to <code>5174</code>.</td>
+                  <td>Keep ports documented and configurable.</td>
+                </tr>
+                <tr>
+                  <td>Startup log</td>
+                  <td>Logs the catalog API URL.</td>
+                  <td>Include environment and port details.</td>
+                </tr>
+                <tr>
+                  <td>CORS</td>
+                  <td><code>cors()</code> allows local frontend calls.</td>
+                  <td>Restrict allowed origins for production.</td>
+                </tr>
+                <tr>
+                  <td>Error handling</td>
+                  <td>Frontend catches fetch failures; backend has no central error middleware.</td>
+                  <td>Add backend error middleware before async database routes.</td>
+                </tr>
+                <tr>
+                  <td>Data source</td>
+                  <td>In-memory product array.</td>
+                  <td>Move to a service or database for real apps.</td>
+                </tr>
+                <tr>
+                  <td>Health check</td>
+                  <td>Not present.</td>
+                  <td>Add <code>GET /health</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="summary">
+            <h2>Summarization Habit</h2>
+            <div class="callout warning">
+              Good codebase notes should stay actionable: capture entry points, commands, one real flow, contracts, dependencies, operations, and risks.
+            </div>
+
+            <h3>Process</h3>
+            <ol class="flow">
+              <li>Capture the top-level directories and runtime files.</li>
+              <li>Record commands for each layer.</li>
+              <li>Trace one real user or API journey.</li>
+              <li>Write down contracts between layers.</li>
+              <li>List risks, assumptions, and likely next improvements.</li>
+            </ol>
+
+            <h3>Reusable Summary Template</h3>
+            <pre><code>Purpose:
+  What does this app or module do?
+
+Frontend:
+  What files start the UI, what state exists, and what API calls are made?
+
+Backend:
+  What files start the server, what routes exist, and what data is returned?
+
+Commands:
+  How do I run, build, lint, and test each layer?
+
+API contracts:
+  What are the key endpoints, request shapes, response shapes, and failure states?
+
+Dependencies:
+  Which packages belong to rendering, API, persistence, auth, or tooling?
+
+Operations:
+  What ports, environment variables, logs, CORS rules, and health checks exist?
+
+Risks:
+  What assumptions should the next engineer verify before changing code?</code></pre>
+          </section>
+        </div>
+      </div>
+
+      <p class="footer-note">Module 4 Myntra-style store documentation.</p>
+    </main>
+  </body>
+</html>

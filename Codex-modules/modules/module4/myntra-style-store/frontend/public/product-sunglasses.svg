@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Noir sunglasses product artwork</title>
+  <desc id="desc">Black sunglasses with bright reflections on a colorful backdrop.</desc>
+  <rect width="720" height="900" fill="#7ff3e3"/>
+  <rect x="86" y="114" width="548" height="672" rx="8" fill="#f6f381"/>
+  <circle cx="166" cy="172" r="86" fill="#e43f5a"/>
+  <circle cx="572" cy="712" r="120" fill="#ffffff"/>
+  <path fill="#111318" d="M104 390c78-43 178-37 238 12 14 12 22 29 21 47l-4 62c-2 34-29 61-62 64l-98 9c-38 4-73-20-84-56l-36-112c-4-11 3-22 25-26zM616 390c-78-43-178-37-238 12-14 12-22 29-21 47l4 62c2 34 29 61 62 64l98 9c38 4 73-20 84-56l36-112c4-11-3-22-25-26z"/>
+  <path fill="none" stroke="#111318" stroke-width="18" d="M340 435c13-10 27-15 42 0"/>
+  <path fill="#ffffff" opacity=".28" d="M136 420c54-19 112-13 170 18l-22 34c-54-24-101-30-142-18zM584 420c-54-19-112-13-170 18l22 34c54-24 101-30 142-18z"/>
+  <path fill="none" stroke="#111318" stroke-width="10" d="M104 390c78-43 178-37 238 12M616 390c-78-43-178-37-238 12"/>
+</svg>

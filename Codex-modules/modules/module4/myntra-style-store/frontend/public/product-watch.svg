@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Smart watch product artwork</title>
+  <desc id="desc">Modern smart watch with a bright display and sport band.</desc>
+  <rect width="720" height="900" fill="#111318"/>
+  <circle cx="560" cy="168" r="110" fill="#f6f381"/>
+  <circle cx="152" cy="720" r="150" fill="#7ff3e3"/>
+  <path fill="#e43f5a" d="M292 74h136l28 260H264zM264 566h192l-28 260H292z"/>
+  <rect x="210" y="292" width="300" height="312" rx="68" fill="#ffffff"/>
+  <rect x="250" y="332" width="220" height="232" rx="42" fill="#111318"/>
+  <path fill="#7ff3e3" d="M286 386h148v40H286z"/>
+  <path fill="#f6f381" d="M286 454h88v40h-88z"/>
+  <path fill="#e43f5a" d="M398 454h36v40h-36z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="12" d="M292 74h136l28 260M264 566h192l-28 260"/>
+  <rect x="210" y="292" width="300" height="312" rx="68" fill="none" stroke="#111318" stroke-width="10"/>
+</svg>

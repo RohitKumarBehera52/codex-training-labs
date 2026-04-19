@@ -1,22 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap");
 
 :root {
-  --surface: #f8f5f2;
-  --brand: #ee454c;
-  --accent: #ff7c30;
-  --text-strong: #1b1b1f;
-  --text-muted: #55565c;
-  font-family: "Inter", "Space Grotesk", system-ui, sans-serif;
-  background-color: var(--surface);
+  --surface: #f6f7f3;
+  --ink: #111318;
+  --muted: #62666f;
+  --line: #dedfd8;
+  --hot: #e43f5a;
+  --teal: #7ff3e3;
+  --teal-strong: #00a896;
+  --mint: #d8fff2;
+  --lemon: #f6f381;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
   background: var(--surface);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 #root {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Urban sneakers product artwork</title>
+  <desc id="desc">Pair of sporty sneakers on a bold studio background.</desc>
+  <rect width="720" height="900" fill="#d8fff2"/>
+  <rect x="70" y="96" width="580" height="708" rx="8" fill="#111318"/>
+  <circle cx="168" cy="172" r="92" fill="#f6f381"/>
+  <circle cx="560" cy="718" r="116" fill="#e43f5a"/>
+  <path fill="#ffffff" d="M126 548c94-15 154-71 190-168 14-38 54-57 91-42l132 54c43 17 74 56 82 102l8 49c5 31-19 59-51 59H157c-26 0-42-21-31-54z"/>
+  <path fill="#7ff3e3" d="M160 509c70-13 117-53 143-120 6-17 24-25 41-19l92 36c29 12 50 37 56 68l7 35z"/>
+  <path fill="#ffffff" d="M104 642h520c23 0 42 19 42 42s-19 42-42 42H104c-23 0-42-19-42-42s19-42 42-42z"/>
+  <path fill="#e43f5a" d="M148 642h170v84H148z"/>
+  <path fill="none" stroke="#111318" stroke-width="8" d="M126 548c94-15 154-71 190-168 14-38 54-57 91-42l132 54c43 17 74 56 82 102l8 49c5 31-19 59-51 59H157c-26 0-42-21-31-54z"/>
+  <path fill="none" stroke="#111318" stroke-width="8" d="M326 432h112M300 472h136M274 512h136"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Block print co-ord product artwork</title>
+  <desc id="desc">Matching printed top and pants in organic cotton.</desc>
+  <rect width="720" height="900" fill="#fff6d4"/>
+  <circle cx="586" cy="156" r="118" fill="#d8fff2"/>
+  <circle cx="126" cy="696" r="170" fill="#e43f5a"/>
+  <path fill="#ffffff" d="M168 172h236l72 118-76 56v188H172V346l-76-56z"/>
+  <path fill="#f6f381" d="M430 462h124l42 300H466zM282 462h124l-36 300H240z"/>
+  <path fill="none" stroke="#111318" stroke-width="8" d="M168 172h236l72 118-76 56v188H172V346l-76-56zM430 462h124l42 300H466zM282 462h124l-36 300H240z"/>
+  <g fill="#00a896">
+    <circle cx="202" cy="240" r="14"/><circle cx="284" cy="240" r="14"/><circle cx="366" cy="240" r="14"/>
+    <circle cx="202" cy="324" r="14"/><circle cx="284" cy="324" r="14"/><circle cx="366" cy="324" r="14"/>
+    <circle cx="202" cy="408" r="14"/><circle cx="284" cy="408" r="14"/><circle cx="366" cy="408" r="14"/>
+    <circle cx="326" cy="548" r="14"/><circle cx="500" cy="548" r="14"/><circle cx="316" cy="642" r="14"/><circle cx="512" cy="642" r="14"/>
+  </g>
+</svg>

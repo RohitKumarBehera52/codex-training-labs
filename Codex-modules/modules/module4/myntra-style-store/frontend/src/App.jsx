@@ -1,42 +1,133 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import heroImage from "./assets/hero.png";
+
+const catalogApiUrl =
+  import.meta.env.VITE_CATALOG_API_URL || "http://localhost:5174";
+
+const localProductImages = [
+  "/product-saree.svg",
+  "/product-sneakers.svg",
+  "/product-kurta.svg",
+  "/product-watch.svg",
+  "/product-coord.svg",
+  "/product-sunglasses.svg",
+];
+
+const fallbackProducts = [
+  {
+    id: 1,
+    name: "Anaya Chiffon Saree",
+    priceFormatted: "₹4,599.00",
+    badge: "New",
+    category: "Ethnic",
+    description: "Lightweight chiffon saree paired with subtle embroidery.",
+    delivery: "2-3 days",
+    image: localProductImages[0],
+    imageAlt: "Folded embroidered saree fabric in warm light",
+  },
+  {
+    id: 2,
+    name: "Urban Journey Sneakers",
+    priceFormatted: "₹3,199.00",
+    badge: "Fast Delivery",
+    category: "Western",
+    description: "Breathable knit and traction suited for city commutes.",
+    delivery: "Next-day",
+    image: localProductImages[1],
+    imageAlt: "Bright sneakers on a colorful studio background",
+  },
+  {
+    id: 3,
+    name: "Studio 87 Raw Silk Kurta",
+    priceFormatted: "₹2,450.00",
+    badge: "Best Seller",
+    category: "Ethnic",
+    description: "Raw silk kurta with tonal embroidery details.",
+    delivery: "2-4 days",
+    image: localProductImages[2],
+    imageAlt: "Textured traditional menswear displayed on a hanger",
+  },
+  {
+    id: 4,
+    name: "Citify Smart Watch",
+    priceFormatted: "₹6,799.00",
+    badge: "Trending",
+    category: "Gadgets",
+    description: "AMOLED screen, NFC payments, and Hindi/English voice assistant.",
+    delivery: "24-hour",
+    image: localProductImages[3],
+    imageAlt: "Smart watch with a clean product display",
+  },
+  {
+    id: 5,
+    name: "Heritage Block Print Co-ord",
+    priceFormatted: "₹2,999.00",
+    badge: "Limited",
+    category: "Ethnic",
+    description: "Block-printed top and pants set in organic cotton.",
+    delivery: "3 days",
+    image: localProductImages[4],
+    imageAlt: "Patterned clothes arranged in a textile workshop",
+  },
+  {
+    id: 6,
+    name: "Noir Edition Sunglasses",
+    priceFormatted: "₹1,499.00",
+    badge: "Rave Reviews",
+    category: "Accessories",
+    description: "Curved frames with UV 400 protection and blue light filter.",
+    delivery: "2 days",
+    image: localProductImages[5],
+    imageAlt: "Sunglasses placed on a vivid background",
+  },
+];
 
 const navLinks = [
-  { label: "Collections", href: "#collections" },
-  { label: "Architecture", href: "#architecture" },
-  { label: "Product Stories", href: "#stories" },
-  { label: "Docs", href: "#docs" },
+  { label: "New In", href: "#new-in" },
+  { label: "Categories", href: "#categories" },
+  { label: "Stories", href: "#stories" },
 ];
 
-const architecturePillars = [
-  {
-    title: "React + Vite",
-    detail: "Client-side rendering, CSS modules, and fast HMR for iterative styling.",
-  },
-  {
-    title: "Express API",
-    detail: "Lightweight catalog service with curated responses, price formatting, and CORS-safe headers.",
-  },
-  {
-    title: "Performance",
-    detail: "Static assets served via Vite dev server or production build with gzip-friendly bundles.",
-  },
+const serviceNotes = [
+  { icon: "documentation-icon", title: "Curated", text: "Fresh edits for festive carts." },
+  { icon: "social-icon", title: "Fast COD", text: "Easy checkout across India." },
+  { icon: "github-icon", title: "Live API", text: "Products shaped by Express." },
 ];
+
+function SpriteIcon({ id, label }) {
+  return (
+    <svg className="sprite-icon" aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined}>
+      {label && <title>{label}</title>}
+      <use href={`/icons.svg#${id}`} />
+    </svg>
+  );
+}
 
 function ProductCard({ product }) {
   return (
     <article className="product-card">
-      <div className="product-badge">{product.badge}</div>
-      <div className="product-image" aria-hidden="true"></div>
+      <div className="image-wrap">
+        <img
+          className="product-image"
+          src={product.image}
+          alt={product.imageAlt}
+          onError={(event) => {
+            if (event.currentTarget.src.endsWith(product.fallbackImage)) return;
+            event.currentTarget.src = product.fallbackImage;
+          }}
+        />
+        <span className="product-badge">{product.badge}</span>
+      </div>
       <div className="product-body">
         <div className="product-heading">
           <h3>{product.name}</h3>
-          <span className="product-price">{product.priceFormatted}</span>
+          <span>{product.priceFormatted}</span>
         </div>
         <p>{product.description}</p>
         <div className="product-meta">
-          <span className="chip">{product.category}</span>
-          <span className="chip subtle">{product.delivery}</span>
+          <span>{product.category}</span>
+          <span>{product.delivery}</span>
         </div>
       </div>
     </article>
@@ -44,153 +135,172 @@ function ProductCard({ product }) {
 }
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [banner, setBanner] = useState("");
+  const [products, setProducts] = useState(fallbackProducts);
+  const [banner, setBanner] = useState("Festival Drop - Free COD - Express delivery");
   const [status, setStatus] = useState("loading");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     async function fetchCatalog() {
       try {
-        const res = await fetch("http://localhost:5174/api/products");
+        const res = await fetch(`${catalogApiUrl}/api/products`);
         if (!res.ok) throw new Error("Catalog service unavailable");
         const data = await res.json();
         setBanner(data.banner);
-        setProducts(data.curated);
+        setProducts(
+          data.curated.map((product, index) => ({
+            ...product,
+            image: localProductImages[index] || product.image,
+            fallbackImage: localProductImages[index % localProductImages.length],
+          })),
+        );
         setStatus("ready");
       } catch (error) {
         console.error(error);
-        setStatus("error");
+        setStatus("offline");
       }
     }
+
     fetchCatalog();
   }, []);
 
   const categories = useMemo(
-    () =>
-      Array.from(new Set(products.map((product) => product.category))).slice(0, 4),
+    () => Array.from(new Set(products.map((product) => product.category))),
     [products],
   );
+
+  const filteredProducts = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    if (!normalizedQuery) return products;
+
+    return products.filter((product) =>
+      [product.name, product.category, product.badge, product.description]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedQuery),
+    );
+  }, [products, searchQuery]);
 
   return (
     <div className="app-shell">
       <header className="main-header">
-        <div className="logo">Bazaar India</div>
-        <nav>
+        <a className="brand" href="#top" aria-label="Bazaar India home">
+          <span>BI</span>
+          Bazaar India
+        </a>
+        <nav aria-label="Main navigation">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>
           ))}
         </nav>
-        <button className="primary-btn">Login · Explore</button>
+        <a className="header-action" href="#new-in">
+          Shop drop
+        </a>
       </header>
 
-      <main>
-        <section className="hero" id="collections">
-          <div className="hero-content">
-            <p className="eyebrow">Inspired by Myntra · Built for India</p>
-            <h1>
-              Curated festival drops, local craftsmanship, and fast delivery
-              signals for every city.
-            </h1>
-            <p className="hero-description">
-              React components fetch the catalog from a Node/Express API, apply
-              formatting logic server-side, and render generous cards built with
-              responsive grids and accessible buttons.
+      <main id="top">
+        <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
+          <div className="hero-copy">
+            <p className="eyebrow">Myntra-style edit</p>
+            <h1>Festival fits, delivery-ready picks, and the cart energy to match.</h1>
+            <p>
+              {banner}. Explore fresh fashion, accessories, and tech with a live
+              catalog feed.
             </p>
             <div className="hero-actions">
-              <button className="primary-btn">View Festive Drop</button>
-              <button className="ghost-btn">Inspect Architecture</button>
-            </div>
-            <div className="hero-highlights">
-              <span>{banner}</span>
-              <span>Cash on Delivery | Metro same-day</span>
+              <a href="#new-in">Browse new arrivals</a>
+              <a href="#categories">Find your category</a>
             </div>
           </div>
-          <div className="hero-panel">
-            <div className="hero-panel-card">
-              <p className="small">Status</p>
-              <strong>
-                {status === "loading"
-                  ? "Loading catalog..."
-                  : status === "error"
-                  ? "Catalog unreachable"
-                  : `${products.length} curated picks`}
-              </strong>
-              <p className="small">
-                Fetches from http://localhost:5174/api/products
-              </p>
-            </div>
+          <div className="hero-strip" aria-label="Store status">
+            <span>{status === "ready" ? `${products.length} live picks` : "Preview catalog"}</span>
+            <span>Free COD</span>
+            <span>Express delivery</span>
           </div>
         </section>
 
-        <section className="category-panel">
-          <h2>Live categories</h2>
+        <section className="service-band" aria-label="Store promises">
+          {serviceNotes.map((note) => (
+            <article key={note.title}>
+              <SpriteIcon id={note.icon} label="" />
+              <div>
+                <h2>{note.title}</h2>
+                <p>{note.text}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="category-section" id="categories">
+          <div className="section-heading">
+            <p className="eyebrow">Shop by mood</p>
+            <h2>Every aisle has a visual cue.</h2>
+          </div>
           <div className="category-grid">
-            {(categories.length ? categories : ["Ethnic", "Western", "Gadgets", "Beauty"]).map(
-              (category) => (
-                <article key={category}>
-                  <h3>{category}</h3>
-                  <p>Rich, curated feeds with server-groomed pricing.</p>
-                </article>
-              ),
-            )}
+            {categories.map((category, index) => (
+              <a className="category-tile" href="#new-in" key={category}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{category}</strong>
+                <small>Explore edit</small>
+              </a>
+            ))}
           </div>
         </section>
 
-        <section className="products-section">
+        <section className="products-section" id="new-in">
           <div className="products-header">
-            <div>
-              <h2>Product spotlight</h2>
-              <p>Backend returns formatted prices and delivery commitments.</p>
+            <div className="section-heading">
+              <p className="eyebrow">New in store</p>
+              <h2>Product cards with imagery, badges, and delivery clarity.</h2>
             </div>
-            <div className="status-pill">
-              {status === "ready"
-                ? `Serving ${products.length} unique SKUs`
-                : "Waiting for catalog"}
-            </div>
+            <label className="search-control">
+              <span>Search catalog</span>
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Try saree, watch, sneakers"
+                aria-label="Search catalog products"
+              />
+            </label>
           </div>
-          {status === "error" && (
-            <p className="status-text">Please start the backend (`npm start`).</p>
-          )}
-          <div className="product-grid" id="stories">
-            {status === "loading" && <div className="status-text">Loading products…</div>}
-            {status === "ready" && products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
 
-        <section className="tech-section" id="architecture">
-          <h2>System map & telemetry</h2>
-          <p className="hero-description">
-            Leverage this layout to document front-end hierarchy, backend APIs,
-            and how they integrate with observability pipelines in larger
-            repositories.
-          </p>
-          <div className="tech-grid">
-            {architecturePillars.map((pillar) => (
-              <article key={pillar.title}>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.detail}</p>
-              </article>
+          {status === "offline" && (
+            <p className="catalog-note">
+              Showing the designed preview catalog. Start the backend to load the live API.
+            </p>
+          )}
+
+          <div className="product-grid" id="stories">
+            {filteredProducts.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={{
+                  ...product,
+                  fallbackImage:
+                    product.fallbackImage ||
+                    localProductImages[index % localProductImages.length],
+                }}
+              />
             ))}
+            {filteredProducts.length === 0 && (
+              <p className="catalog-note">No products match "{searchQuery}".</p>
+            )}
           </div>
         </section>
       </main>
 
-      <footer className="main-footer" id="docs">
+      <footer className="main-footer">
         <div>
-          <h4>Docs</h4>
-          <p>Check `/frontend/src/App.jsx`, `/backend/index.js`, and this folder&apos;s README.</p>
+          <strong>Bazaar India</strong>
+          <p>Fresh drops, clear signals, and visual product stories.</p>
         </div>
-        <div>
-          <h4>Next steps</h4>
-          <p>Run `npm run dev` (frontend) while `npm start` powers the API, then load `http://localhost:5173`.</p>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <p>Mentor notes live under `modules/module4/top-up-ideas/docs`.</p>
+        <div className="footer-icons" aria-label="Available icons">
+          <SpriteIcon id="documentation-icon" label="Documentation" />
+          <SpriteIcon id="social-icon" label="Social" />
+          <SpriteIcon id="github-icon" label="GitHub" />
         </div>
       </footer>
     </div>
